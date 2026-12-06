@@ -16,7 +16,9 @@ ENV/
 **/dist/
 .env
 .env.local
+.netlify/
 
 # Django Media and Static uploads
 backend/media/
+backend/staticfiles/
 frontend/dist/

@@ -51,7 +51,9 @@ const RestaurantDetails = () => {
 
   // Connect WebSocket for live updates
   useEffect(() => {
-    const wsUrl = `ws://localhost:8000/ws/restaurant/${id}/availability/`;
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+    const wsBase = import.meta.env.VITE_WS_URL || apiUrl.replace(/^http/, 'ws').replace(/\/api\/?$/, '');
+    const wsUrl = `${wsBase}/ws/restaurant/${id}/availability/`;
     ws.current = new WebSocket(wsUrl);
 
     ws.current.onmessage = (event) => {
